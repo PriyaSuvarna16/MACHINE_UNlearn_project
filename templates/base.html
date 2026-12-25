@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · Unlearn</title>
+<link rel="stylesheet" href="/static/water.css">
+<script>try{document.documentElement.dataset.theme=localStorage.waterTheme||'night'}catch{}</script>
+<script defer src="/static/water.js"></script>
+</head>
+<body data-step="{{ step }}">
+{% set steps=[('/recognize-page','Recognize','Identify a face'),('/fetch','Retrieve','Review personal details'),('/unlearning','Unlearn','Choose what to hide'),('/verify','Verify','Check the result')] %}
+<header>
+<a class="logo" href="/"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" d="M3 12Q9 12 14 6T32 5M3 20Q9 20 14 14T32 13M3 28Q9 28 14 22T32 21"/></svg>Unlearn</a>
+<nav><a href="/" {% if not step %}aria-current="page"{% endif %}>Home</a>{% for path,name,desc in steps %}<a href="{{ path }}" {% if step==loop.index %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<div class="tools">
+{% if not step %}<button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>{% endif %}
+<select aria-label="Color theme" id="theme"><option value="light">Lagoon</option><option value="night">Ocean</option><option value="dark">Orchid</option></select>
+</div></header>
+<main>
+<section>
+{% block intro %}{% endblock %}
+{% if person %}<div class="subject">Selected person <strong>{{ person|replace('_',' ') }}</strong></div>{% endif %}
+</section>
+{% if step %}<article>
+{% block panel %}{% endblock %}
+<p id="notice" role="status"></p>
+<dl hidden></dl>
+<a class="cta" id="next" hidden href="{{ steps[step][0] if step<4 else '/' }}">{{ ['','Review details','Choose restrictions','Verify result','Return home'][step] }} <span>→</span></a>
+</article>{% else %}
+<div class="art"><canvas width="1040" height="1040" aria-label="Small portrait bubbles drift out of a liquid ring and pop"></canvas></div>
+{% endif %}
+</main>
+<footer>{% for path,name,desc in steps %}<a href="{{ path }}" {% if step==loop.index %}aria-current="step"{% endif %}><small>0{{ loop.index }}</small><div>{{ name }}<sub>{{ desc }}</sub></div><span>↗</span></a>{% endfor %}</footer>
+</body></html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% set step=3 %}{% set title='Unlearn' %}
+{% block intro %}<h1>Selective<br><em>unlearning</em></h1><p>This demo saves restrictions in a status file. The trained model and CSV stay unchanged.</p>{% endblock %}
+{% block panel %}
+<h2>What should the app hide?</h2>
+<form><input type="hidden" name="target" value="{{ person }}">
+{% for field,label,done in [('facial','Face match',facial_unlearned),('personal','Personal details',personal_unlearned)] %}
+<label class="option"><input type="checkbox" name="{{ field }}" {% if done %}checked disabled{% endif %}>{{ label }}{% if done %}<small>Already hidden</small>{% endif %}</label>
+{% endfor %}
+{% if facial_unlearned and personal_unlearned %}<a class="cta" href="/verify">Verify result →</a>{% else %}<button class="cta">Save restrictions <span>→</span></button>{% endif %}
+</form>{% endblock %}

@@ -1,0 +1,8 @@
+<form enctype="multipart/form-data">
+<label class="photo">
+<input required type="file" name="image" accept="image/png,image/jpeg,image/webp">
+<img hidden alt="Selected portrait">
+<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15V5h10m20 0h10v10M4 33v10h10m20 0h10V33M24 34V14m-9 9 9-9 9 9"/></svg>
+<b>Drop a portrait or browse</b><small>JPG, PNG or WebP</small></label>
+<button class="cta">{{ 'Recognize face' if step==1 else 'Verify forgetting' }} <span>→</span></button>
+</form>

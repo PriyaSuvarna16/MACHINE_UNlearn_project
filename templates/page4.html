@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% set step=4 %}{% set title='Verify' %}
+{% block intro %}
+<h1>Verify<br><em>forgetting</em></h1>
+<p>Upload another photo of the selected person. Check face recognition and access to personal details separately.</p>
+{% endblock %}
+{% block panel %}
+{% include 'image.html' %}
+<section id="result" hidden aria-live="polite">
+  <h2 id="resultTitle"></h2>
+  <div id="resultPerson"></div>
+  <p id="confidence"></p>
+  <div id="facialStatus" class="data-status"></div>
+  <div id="personalStatus" class="data-status"></div>
+</section>
+<script>
+function showVerification(data, restricted) {
+  const recognized = !data.forgotten;
+  const result = document.getElementById('result');
+  document.getElementById('resultTitle').textContent =
+    recognized ? 'Person recognized' : 'Not recognizable';
+  document.getElementById('resultPerson').textContent =
+    recognized ? (data.person || data.prediction || '').replaceAll('_',' ') : '';
+  document.getElementById('confidence').textContent =
+    'Confidence: ' + Number(data.confidence).toFixed(2) + '%';
+  function status(id, label, available, value) {
+    const element = document.getElementById(id);
+    const badge = document.createElement('strong');
+    badge.textContent = value;
+    badge.className = available ? 'available' : 'restricted';
+    element.replaceChildren(label, badge);
+  }
+  status('facialStatus', 'Face recognition', recognized, recognized ? 'Available' : 'Suppressed');
+  status('personalStatus', 'Personal data', !restricted, restricted ? 'Restricted' : 'Available');
+  result.hidden = false;
+}
+</script>
+{% endblock %}

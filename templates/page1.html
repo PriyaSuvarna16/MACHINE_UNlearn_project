@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% set step=1 %}{% set title='Recognize' %}
+{% block intro %}<h1>Recognize<br><em>a face</em></h1><p>Choose a clear photo of one person from your LFW subset. Check the predicted name before continuing.</p>{% endblock %}
+{% block panel %}{% include 'image.html' %}{% endblock %}
