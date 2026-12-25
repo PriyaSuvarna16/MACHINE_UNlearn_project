@@ -1,0 +1,37 @@
+# Secrets, local settings and state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Data, model weights, checkpoints and evaluation outputs
+dataset/
+data/
+models/
+bert_unlearning_model/
+final_model_*/
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.pkl
+*.csv
+train_images.txt
+test_images.txt
+*unlearning_status.json
+uploads/
+outputs/
+results/

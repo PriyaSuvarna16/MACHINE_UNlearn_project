@@ -1,0 +1,6 @@
+Flask
+Pillow
+torch
+torchvision
+pandas
+transformers
